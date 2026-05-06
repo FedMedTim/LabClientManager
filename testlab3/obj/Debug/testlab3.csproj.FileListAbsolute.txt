@@ -1,0 +1,9 @@
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\bin\Debug\testlab3.exe.config
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\bin\Debug\testlab3.exe
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\bin\Debug\testlab3.pdb
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\obj\Debug\testlab3.csproj.AssemblyReference.cache
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\obj\Debug\testlab3.Properties.Resources.resources
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\obj\Debug\testlab3.csproj.GenerateResource.cache
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\obj\Debug\testlab3.csproj.CoreCompileInputs.cache
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\obj\Debug\testlab3.exe
+C:\Users\Тимофей\Desktop\Programmer\C#\testlab3\testlab3\obj\Debug\testlab3.pdb
