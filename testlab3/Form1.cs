@@ -55,26 +55,18 @@ namespace ClientManager2
                 MessageBox.Show("Выберите клиента для удаления!");
                 return;
             }
-            string selectedItem = clientsListBox.SelectedItem.ToString();
-            string[] parts = selectedItem.Split(new[] { '-' }, StringSplitOptions.None);
-            if (parts.Length >= 2)
+
+            int index = clientsListBox.SelectedIndex;
+            Client clientToRemove = clientManager.Clients[index];
+
+            try
             {
-                string name = parts[0].Trim();
-                string email = parts[1].Trim();
-                var clientToRemove = clientManager.Clients.Find(c => c.Name == name && c.Email
-                == email);
-                if (clientToRemove != null)
-                {
-                    try
-                    {
-                        clientManager.RemoveClient(clientToRemove);
-                        UpdateClientsList();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(ex.Message);
-                    }
-                }
+                clientManager.RemoveClient(clientToRemove);
+                UpdateClientsList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
             }
         }
 
