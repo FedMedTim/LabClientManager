@@ -12,6 +12,44 @@ namespace ClientManager2
             InitializeComponent();
             clientManager = new ClientManager();
             UpdateClientsList();
+            UpdateCategoryComboBoxes();
+        }
+
+        private void UpdateCategoryComboBoxes()
+        {
+            categoryComboBox.Items.Clear();
+            filterComboBox.Items.Clear();
+            filterComboBox.Items.Add("Все");
+
+            foreach (var cat in clientManager.Categories)
+            {
+                categoryComboBox.Items.Add(cat);
+                filterComboBox.Items.Add(cat);
+            }
+
+            categoryComboBox.SelectedIndex = 0;
+            filterComboBox.SelectedIndex = 0;
+        }
+
+        private void addCategoryButton_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(newCategoryTextBox.Text))
+            {
+                MessageBox.Show("Введите название категории!");
+                return;
+            }
+            clientManager.AddCategor(newCategoryTextBox.Text.Trim());
+            newCategoryTextBox.Clear();
+            UpdateCategoryComboBoxes();
+        }
+
+        private void filterButton_Click(object sender, EventArgs e)
+        {
+            string selected = filterComboBox.SelectedItem?.ToString() ?? "Все";
+            var results = clientManager.FilterByCategor(selected);
+            clientsListBox.Items.Clear();
+            foreach (var client in results)
+                clientsListBox.Items.Add($"[{client.Category}] {client.Name} - {client.Email} ({client.Phone})");
         }
 
         private void UpdateClientsList()
@@ -19,7 +57,7 @@ namespace ClientManager2
             clientsListBox.Items.Clear();
             foreach (var client in clientManager.Clients)
             {
-                clientsListBox.Items.Add($"{client.Name} - {client.Email} ({client.Phone})");
+                clientsListBox.Items.Add($"[{client.Category}] {client.Name} - {client.Email} ({client.Phone})");
             }
         }
 
@@ -31,8 +69,7 @@ namespace ClientManager2
                 MessageBox.Show("Заполните все поля!");
                 return;
             }
-            Client newClient = new Client(nameTextBox.Text, emailTextBox.Text,
-            phoneTextBox.Text, addressTextBox.Text);
+            Client newClient = new Client(nameTextBox.Text, emailTextBox.Text, phoneTextBox.Text, addressTextBox.Text, categoryComboBox.SelectedItem?.ToString() ?? "Без категории");
             try
             {
                 clientManager.AddClient(newClient);
@@ -84,5 +121,7 @@ namespace ClientManager2
                 clientsListBox.Items.Add($"{client.Name} - {client.Email} ({client.Phone})");
             }
         }
+
+
     }
 }
